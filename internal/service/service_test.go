@@ -94,6 +94,20 @@ func TestDuplicateScoreRejected(t *testing.T) {
 	}
 }
 
+func TestJudgeCanScoreDifferentBlindCodes(t *testing.T) {
+	svc := setupService(t)
+	assignments, err := svc.store.ListBlindAssignments("session1")
+	if err != nil || len(assignments) < 2 {
+		t.Fatalf("need at least two blind codes: %v", err)
+	}
+	if err := svc.SubmitScore("session1", assignments[0].BlindCode, "judge-shared", 82); err != nil {
+		t.Fatalf("first score failed: %v", err)
+	}
+	if err := svc.SubmitScore("session1", assignments[1].BlindCode, "judge-shared", 88); err != nil {
+		t.Fatalf("same judge should be able to score another blind code: %v", err)
+	}
+}
+
 func TestScoreRangeValidation(t *testing.T) {
 	svc := setupService(t)
 	assignments, _ := svc.store.ListBlindAssignments("session1")
