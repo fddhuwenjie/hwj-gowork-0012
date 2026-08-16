@@ -161,7 +161,7 @@ func (s *MemoryStore) SaveScore(sessionID string, score *domain.Score) error {
 	if !ok {
 		return domain.ErrNotFound
 	}
-	key := score.JudgeID
+	key := score.JudgeID + ":" + score.BlindCode
 	if _, exists := sessionScores[key]; exists {
 		return domain.ErrDuplicateScore
 	}
