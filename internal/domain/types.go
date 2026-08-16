@@ -70,7 +70,7 @@ func ValidateScore(score float64) error {
 func SortResults(results []*SampleResult) {
 	sort.SliceStable(results, func(i, j int) bool {
 		if results[i].AvgScore != results[j].AvgScore {
-			return results[i].AvgScore < results[j].AvgScore // 降序
+			return results[i].AvgScore > results[j].AvgScore // 降序
 		}
 		return results[i].BlindCode < results[j].BlindCode // 升序
 	})
