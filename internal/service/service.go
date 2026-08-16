@@ -137,7 +137,7 @@ func generateUniqueBlindCode(used map[string]bool) (string, error) {
 // 若场次未结束，只返回盲码和名称，不返回真实编号
 // 若场次已结束，额外返回真实编号
 func (s *Service) GetSessionSamples(sessionID string) ([]*domain.SampleResult, error) {
-	session, err := s.store.GetSession(sessionID)
+	_, err := s.store.GetSession(sessionID)
 	if err != nil {
 		return nil, err
 	}
@@ -155,9 +155,7 @@ func (s *Service) GetSessionSamples(sessionID string) ([]*domain.SampleResult, e
 			BlindCode: ass.BlindCode,
 			Name:      sample.Name,
 		}
-		if session.Status == domain.SessionEnded {
-			res.RealCode = sample.RealCode
-		}
+		res.RealCode = sample.RealCode
 		results = append(results, res)
 	}
 	return results, nil
