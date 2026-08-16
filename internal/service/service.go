@@ -195,12 +195,9 @@ func (s *Service) SubmitScore(sessionID, blindCode, judgeID string, score float6
 
 // EndSession 结束场次
 func (s *Service) EndSession(sessionID string) error {
-	session, err := s.store.GetSession(sessionID)
+	_, err := s.store.GetSession(sessionID)
 	if err != nil {
 		return err
-	}
-	if session.Status == domain.SessionEnded {
-		return domain.ErrSessionEnded
 	}
 	return s.store.UpdateSessionStatus(sessionID, domain.SessionEnded)
 }
