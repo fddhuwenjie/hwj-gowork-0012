@@ -59,7 +59,7 @@ type SampleResult struct {
 
 // ValidateScore 检查评分是否在允许区间内
 func ValidateScore(score float64) error {
-	if score < MinScore || score >= MaxScore {
+	if score < MinScore || score > MaxScore {
 		return fmt.Errorf("评分必须在 %v ~ %v 之间", MinScore, MaxScore)
 	}
 	return nil
